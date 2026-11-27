@@ -8,7 +8,7 @@ on:
     - cron: '17 */3 * * *' # co 3 godziny: świeży kalendarz dostępności z Booking.com
 permissions:
   contents: read
-  actions: read # tools/lib.mjs liveCommit(): find the last successful deploy
+  actions: write # tools/lib.mjs liveCommit(): find the last successful deploy; keep the schedule enabled
   pages: write
   id-token: write
 concurrency:
@@ -22,6 +22,13 @@ jobs:
     if: ${{ !github.event.repository.is_template }}
     runs-on: ubuntu-latest
     steps:
+      - name: Keep the availability schedule alive (GitHub turns it off after 60 days without commits)
+        if: github.event_name == 'schedule'
+        continue-on-error: true
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/pages.yml/enable"
+        env:
+          GH_TOKEN: ${{ github.token }}
+
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0 # full history for sitemap <lastmod> dates

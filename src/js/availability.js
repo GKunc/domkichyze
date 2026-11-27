@@ -2,7 +2,8 @@
 // z kalendarzy iCal Booking.com). Ten sam kalendarz działa w dwóch miejscach:
 //  - sekcja „Wolne terminy” (#availability): podgląd dwóch miesięcy z wyborem domku,
 //  - formularz kontaktowy: zamiast pól daty pozwala wybrać tylko wolny termin (od–do).
-// Bez JS albo gdy dane się nie wczytają, formularz zostaje ze zwykłymi polami daty.
+// Bez JS, gdy dane się nie wczytają albo są starsze niż MAX_AGE_H godzin, formularz zostaje
+// ze zwykłymi polami daty, a sekcja pokazuje odnośnik do formularza.
 (() => {
   const section = document.getElementById('availability');
   const form = document.getElementById('lead-form');
@@ -16,6 +17,7 @@
   const DOW = ['Pn', 'Wt', 'Śr', 'Cz', 'Pt', 'So', 'Nd'];
   const MIN_NIGHTS = 2;
   const MAX_MONTHS = 12;
+  const MAX_AGE_H = 24; // starsze dane = synchronizacja nie działa; lepiej nie pokazywać nieaktualnych terminów
 
   const pad = (n) => String(n).padStart(2, '0');
   const iso = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
@@ -256,6 +258,7 @@
     .then((data) => {
       houses = data.houses || [];
       if (!houses.length) throw new Error('empty');
+      if (!(Date.now() - new Date(data.updated) < MAX_AGE_H * 36e5)) throw new Error('stale');
       const formCal = form && checkin && checkout ? setupForm() : null;
       if (section) {
         const u = new Date(data.updated);
@@ -265,7 +268,7 @@
     .catch(() => {
       if (!section) return;
       section.textContent = '';
-      const p = el('p', 'avail-fallback', 'Nie udało się wczytać kalendarza. ');
+      const p = el('p', 'avail-fallback', 'Kalendarz wolnych terminów jest chwilowo niedostępny. ');
       const a = el('a', null, 'Zapytaj nas o termin');
       a.href = '#rezerwacja';
       p.append(a, document.createTextNode('.'));
