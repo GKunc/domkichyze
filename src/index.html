@@ -185,6 +185,16 @@
       </ul>
     </section>
 
+    <section id="dostepnosc" class="section bg-beige" aria-labelledby="dostepnosc-title">
+      <div class="section-head">
+        <h2 id="dostepnosc-title">Wolne terminy</h2>
+        <p>Kalendarz aktualizuje się automatycznie z rezerwacjami z Booking.com. Wybierz dzień przyjazdu i wyjazdu, a uzupełnimy za Ciebie formularz.</p>
+      </div>
+      <div class="avail" id="availability" data-src="data/availability.json">
+        <p class="avail-fallback">Aktualne wolne terminy pokażą się tutaj po załadowaniu strony. Możesz też od razu <a href="#rezerwacja">zapytać nas o termin</a>.</p>
+      </div>
+    </section>
+
     <section id="atrakcje" class="section bg-light" aria-labelledby="atrakcje-title">
       <div class="section-head">
         <h2 id="atrakcje-title">Czego nie zabraknie</h2>
@@ -380,6 +390,7 @@
   </footer>
 
   <script src="js/main.js" defer></script>
+  <script src="js/availability.js" defer></script>
   <script src="js/webmcp.js" defer></script>
 </body>
 </html>

@@ -441,3 +441,55 @@ input:focus-visible, textarea:focus-visible { outline: 2px solid var(--sage-btn)
 .btn-small { padding: 10px 20px; font-size: 1rem; }
 .page-list { list-style: disc; padding-left: 1.25rem; margin-bottom: 1em; }
 .page-list li { margin-bottom: .5em; }
+
+/* Kalendarz dostępności (js/availability.js) */
+.avail { max-width: 760px; margin: 0 auto; min-height: 30rem; display: grid; gap: 20px; align-content: start; }
+.avail-cal { display: grid; grid-template-columns: 1fr auto; gap: 20px; align-content: start; }
+.avail-fallback { text-align: center; color: var(--muted); }
+.avail-fallback a { color: var(--link); }
+.avail-filter { display: flex; flex-wrap: wrap; gap: 8px; }
+.avail-chip { font: inherit; font-size: var(--fs-small); padding: 8px 16px; border-radius: 999px; border: 1px solid var(--input-border); background: var(--surface); color: var(--text); cursor: pointer; }
+.avail-chip[aria-pressed="true"] { background: var(--sage-btn); border-color: var(--sage-btn); color: var(--white); }
+.avail-nav { display: flex; gap: 8px; align-self: start; }
+.avail-arrow { font: inherit; font-size: 1.5rem; line-height: 1; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--input-border); background: var(--surface); color: var(--text); cursor: pointer; }
+.avail-arrow:disabled { opacity: .35; cursor: default; }
+.avail-months { grid-column: 1 / -1; display: grid; gap: 24px; }
+@media (min-width: 700px) { .avail-months.is-double { grid-template-columns: 1fr 1fr; } }
+.avail-month { background: var(--surface); border-radius: var(--radius); padding: 20px 16px; }
+.avail-title { font-size: var(--fs-h3); text-align: center; margin-bottom: .6em; }
+.avail-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.avail-dow { font-size: .8125rem; text-align: center; color: var(--muted); padding-bottom: 4px; }
+.avail-day { font: inherit; font-size: .9375rem; aspect-ratio: 1; min-height: 40px; border: 2px solid transparent; border-radius: 8px; color: var(--text); cursor: pointer; padding: 0; }
+.avail-day.is-free, .avail-swatch.is-free { background: color-mix(in srgb, var(--sage) 40%, var(--surface)); }
+.avail-day.is-few, .avail-swatch.is-few { background: color-mix(in srgb, var(--terracotta) 30%, var(--surface)); }
+.avail-day.is-full, .avail-swatch.is-full { background: var(--surface-alt); color: var(--muted); text-decoration: line-through; }
+.avail-day.is-past { background: none; color: var(--muted); opacity: .5; }
+.avail-day:disabled { cursor: default; }
+.avail-day:not(:disabled):hover { border-color: var(--sage-dark); }
+.avail-day[aria-current="date"] { font-weight: 600; }
+.avail-day.is-between { background: color-mix(in srgb, var(--text) 55%, var(--surface)); color: var(--bg); }
+.avail-day.is-start, .avail-day.is-end { background: var(--text); color: var(--bg); font-weight: 600; text-decoration: none; }
+.avail-legend { grid-column: 1 / -1; list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: var(--fs-small); color: var(--muted); }
+.avail-legend li { display: flex; align-items: center; gap: 8px; }
+.avail-swatch { width: 18px; height: 18px; border-radius: 4px; display: inline-block; border: 1px solid var(--input-border); }
+.avail-summary { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.avail-summary p { margin: 0; }
+.avail-clear { font: inherit; font-size: var(--fs-small); background: none; border: 0; padding: 8px 0; color: var(--link); text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+.avail-updated { font-size: var(--fs-small); color: var(--muted); margin: 0; }
+
+/* Wybór terminu w formularzu (zamiast pól daty, gdy działa JS) */
+.date-pick { border: 0; padding: 0; margin: 0; }
+.date-pick legend { font-size: var(--fs-small); font-weight: 500; padding: 0; margin-bottom: 6px; }
+.date-pick-hint { font-size: var(--fs-small); color: var(--muted); margin: 0 0 4px; }
+.date-pick .avail-cal { gap: 12px; }
+.date-pick .avail-nav { grid-row: 1; grid-column: 1 / -1; justify-content: space-between; }
+.date-pick .avail-months { grid-row: 1; grid-column: 1 / -1; }
+.date-pick .avail-nav { position: relative; z-index: 1; align-self: start; pointer-events: none; }
+.date-pick .avail-arrow { pointer-events: auto; width: 40px; height: 40px; }
+.date-pick .avail-month { border: 1px solid var(--input-border); padding: 12px 10px; }
+.date-pick .avail-title { font-size: 1.375rem; line-height: 40px; margin-bottom: .3em; }
+.date-pick .avail-day { aspect-ratio: auto; height: 42px; min-height: 0; }
+.field-row[hidden] { display: none; }
+.date-pick-error { color: var(--danger); font-size: var(--fs-small); margin: 0; }
+.date-pick-error:empty { display: none; }
+.date-pick .avail-nav { padding: 12px 10px; }

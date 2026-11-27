@@ -1,0 +1,8 @@
+{
+  "_comment": "Kalendarze iCal domków. 'ical' to link eksportu z Booking.com (Extranet → Ceny i dostępność → Synchronizacja kalendarzy → Eksportuj) albo ścieżka do pliku .ics w repo. Na razie: pliki testowe.",
+  "houses": [
+    { "name": "Domek 1", "ical": "tools/availability/test/domek-1.ics" },
+    { "name": "Domek 2", "ical": "tools/availability/test/domek-2.ics" },
+    { "name": "Domek 3", "ical": "tools/availability/test/domek-3.ics" }
+  ]
+}

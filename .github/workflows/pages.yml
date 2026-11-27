@@ -4,6 +4,8 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  schedule:
+    - cron: '17 */3 * * *' # co 3 godziny: świeży kalendarz dostępności z Booking.com
 permissions:
   contents: read
   actions: read # tools/lib.mjs liveCommit(): find the last successful deploy
@@ -32,6 +34,9 @@ jobs:
 
       - name: Build _site (drop authoring files, add sitemap lastmod)
         run: node tools/build.mjs
+
+      - name: Availability calendar (iCal from Booking.com -> _site/data/availability.json)
+        run: node tools/sync-availability.mjs _site/data/availability.json
 
       - name: HTML validation
         run: npx --yes html-validate@11.21.1 "_site/**/*.html"
@@ -95,5 +100,6 @@ jobs:
           done
           exit 1
       - name: Notify search engines (IndexNow -> Bing, ChatGPT search, Copilot)
+        if: github.event_name == 'push'
         continue-on-error: true
         run: node tools/indexnow.mjs "${{ github.event.before }}"
