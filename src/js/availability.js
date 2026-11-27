@@ -50,8 +50,10 @@
     filter.setAttribute('role', 'group');
     filter.setAttribute('aria-label', 'Pokaż dostępność dla');
     const nav = el('div', 'avail-nav');
-    const prev = el('button', 'avail-arrow', '‹');
-    const next = el('button', 'avail-arrow', '›');
+    // Ikony SVG zamiast znaków ‹ ›: znaki fontu nie są wyśrodkowane w pionie.
+    const arrow = (d) => { const b = el('button', 'avail-arrow'); b.innerHTML = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`; return b; };
+    const prev = arrow('M15 6l-6 6 6 6');
+    const next = arrow('M9 6l6 6-6 6');
     prev.type = next.type = 'button';
     prev.setAttribute('aria-label', 'Poprzedni miesiąc');
     next.setAttribute('aria-label', 'Następny miesiąc');

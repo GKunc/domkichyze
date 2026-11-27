@@ -451,7 +451,7 @@ input:focus-visible, textarea:focus-visible { outline: 2px solid var(--sage-btn)
 .avail-chip { font: inherit; font-size: var(--fs-small); padding: 8px 16px; border-radius: 999px; border: 1px solid var(--input-border); background: var(--surface); color: var(--text); cursor: pointer; }
 .avail-chip[aria-pressed="true"] { background: var(--sage-btn); border-color: var(--sage-btn); color: var(--white); }
 .avail-nav { display: flex; gap: 8px; align-self: start; }
-.avail-arrow { font: inherit; font-size: 1.5rem; line-height: 1; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--input-border); background: var(--surface); color: var(--text); cursor: pointer; }
+.avail-arrow { display: grid; place-items: center; padding: 0; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--input-border); background: var(--surface); color: var(--text); cursor: pointer; }
 .avail-arrow:disabled { opacity: .35; cursor: default; }
 .avail-months { grid-column: 1 / -1; display: grid; gap: 24px; }
 @media (min-width: 700px) { .avail-months.is-double { grid-template-columns: 1fr 1fr; } }
